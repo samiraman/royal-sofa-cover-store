@@ -1,0 +1,457 @@
+@media only screen and (max-width: 992px){
+    #navbar-icon{
+        background-color: white;
+        color:white;
+    }
+}
+
+
+
+#logo-picicon{
+   width: 70px; border-radius: 50%;
+}
+
+@media only screen and (max-width: 992px){
+    
+#logo-picicon{
+   margin-top: 2rem;
+}
+
+}
+
+
+
+
+#searchBox{
+    width:80%;
+    padding: 10px 8px;
+    border-radius: 12px;
+    border: none;
+    background-color: rgb(233, 231, 231);
+}
+
+#webservicesbutton{
+    
+    border: none;
+    padding: 16px 18px;
+    border-radius: 30px;
+    background-color: brown;
+    color:white;
+    text-decoration: none;
+    font-size: 2vw;
+    margin-left: 33%;
+    transition: transform 0.3s;
+}
+
+#webservicesbutton:hover{
+  
+    transform: translateY(-10px);
+    background-color: orangered;
+}
+
+
+
+.input1{
+   margin-left: 15%;
+   margin-top: 2rem;
+
+}
+
+#inputbtn{
+    background-color: orange;
+    border-top-right-radius: 35%;
+    border-bottom-right-radius: 35%;
+    border-style: none;
+    padding: 10px;
+}
+
+
+
+
+#carouselExampleInterval{
+    margin-top: 2rem;
+}
+
+#crouselimg1{
+    height: 68vh;
+    width: 100%;
+}
+
+
+#crouselimg2{
+    height: 68vh;
+    width: 100%;
+}
+
+#crouselimg3{
+    height: 68vh;
+    width: 100%;
+}
+
+
+
+
+
+
+
+
+
+
+
+#navbar{
+    background-color: transparent;
+    border: none;
+    background-color:  brown;
+    padding: 20px 0px;
+}
+
+#fb{
+    color:white; font-family: 'Montserrat' sans-serif; font-size: 24px; font-weight: 700;  transition: transform 0.3s;
+}
+
+#fb:hover{
+    transform: translateY(-10px);
+}
+
+
+#bed{
+    color:white; font-family: 'Montserrat' sans-serif; font-size: 24px; font-weight: 300;
+}
+
+
+#bed5{
+    height: 31.5vh;
+    width: 20vw;
+}
+
+
+
+
+#bed:hover{
+    transform: translateY(-10px);
+}
+
+
+
+#contact{
+    margin-left:29%;
+    gap:7%;
+}
+#icon1pic{
+    margin-left: 8%;
+}
+#search{
+    margin-left: -135%;
+}
+#h1{
+    border: 2px solid red;
+    border-top:none;
+    border-right:none;
+    border-left:none;
+    
+}
+#link{
+    border-top:none;
+    border-right:none;
+    border-left:none;
+    color: aliceblue;
+}
+#h1{
+    color: white;
+}
+#h2{
+    color: white;
+}
+
+#nav{
+    border: 2px solid red;
+    border-top:none;
+    border-right:none;
+    border-left:none;
+     color: aliceblue;
+    
+}
+#home{
+    color: aliceblue;
+    border: 2px solid red;
+    border-top:none;
+    border-right:none;
+    border-left:none;
+    
+}
+
+#button-navbar{
+    border: 5px solid orange;
+    width:110px;
+    padding: 9px;
+    border-radius: 8px;
+    background-color: #25D366;
+    color:white;
+}
+
+@media only screen and (max-width: 1115px) {
+#contact{
+    margin-left: 15%;
+    gap:4%;
+    padding-right: 40px;
+}
+#iconsline{
+    background-color: chartreuse;
+}
+#search{
+    margin-left: -120%;
+    width:100%;
+}    
+}
+@media only screen and (max-width: 992px){
+    #search{
+        margin: auto;
+
+        width:100%;
+    }
+}
+@media only screen and (max-width: 175px){
+    #icons{
+        margin: 10px;
+    }
+}
+
+
+
+
+
+
+
+
+
+#carousel{
+    height: 65vh;
+    margin-top: 2rem;
+}
+
+
+#shopnow{
+    text-align: center;
+    color: rgb(243, 160, 7);
+    text-shadow: 10px;
+    margin-top: 2rem;
+}
+
+
+#p1{
+    text-decoration: line-through;
+    color:grey;
+    text-align: center;
+}
+#p2{
+    text-align: center;
+}
+#btn2{
+    border: 5px solid blueviolet;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background-color: brown;
+    color: aliceblue;
+    border:none;
+}
+
+
+
+
+.persent-off{
+    color:white;
+    background-color: red;
+    text-align: center;
+    border-radius: 50%;
+    padding: 5px;
+}
+
+.custom-img {
+    height: 250px;
+    object-fit: cover;
+}
+
+.old-price {
+    text-decoration: line-through;
+    color: gray;
+}
+
+.new-price {
+    color: red;
+    font-weight: bold;
+}
+
+.btn-custom {
+    background-color: red;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+}
+
+
+
+
+
+
+
+
+
+
+
+#aboutus{
+    text-align: center; color: greenyellow;
+}
+
+
+
+.tick {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: green;
+    position: relative;
+}
+
+.tick::after {
+    content: '✔';
+    color: white;
+    font-size: 30px;
+    position: absolute;
+    top: 5px;
+    left: 12px;
+}
+
+
+
+#aboutusicons{
+    background-color: rgb(63, 62, 62); padding-top: 50px; padding-bottom: 20px;
+}
+
+
+#chat1{
+    display: flex;
+    align-items: center;
+    margin-left: 39%;
+}
+
+#facebook{
+    font-size: 45px; color: cornflowerblue; background-color: rgb(80, 80, 80);
+    margin-left:48% ;
+}
+
+#instagram{
+    font-size: 45px; margin-left: 48%; color: rgb(247, 92, 118); background-color: rgb(80, 80, 80);
+}
+
+#tiktok{
+    font-size: 45px; margin-left: 48%; color: white; background-color: rgb(80, 80, 80);
+}
+
+@media only screen and (max-width: 992px){
+    #chat1{
+        margin-left: 31%;
+    }
+    #instagram{
+        margin-left: 46%;
+    }
+    #facebook{
+         margin-left: 46%;
+    }
+    #tiktok{
+        margin-left: 46%;
+    }
+}
+
+
+@media only screen and (max-width: 786px){
+    #chat1{
+        margin-left: 27%;
+    }
+}
+@media only screen and (max-width: 490px){
+    #chat1{
+        margin-left: 20%;
+    }
+    #instagram{
+        margin-left: 43%;
+    }
+    #facebook{
+         margin-left: 43%;
+    }
+    #tiktok{
+        margin-left: 43%;
+    }
+}
+
+@media only screen and (max-width: 400px){
+    #chat1{
+        margin-left: 14%;
+        
+    }
+    
+}
+
+
+#whatsappicon{
+    font-size: 37px; color:white;
+}
+
+
+
+.whatsapp-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 10%;
+      background-color: #25D366;
+      color: white;
+      font-size: 24px;
+      padding: 15px;
+      border-radius: 50%;
+      text-align: center;
+      text-decoration: none;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+      z-index: 1000;
+      transition: 0.3s;
+    }
+
+    .whatsapp-btn:hover {
+      background-color: #1ebe5d;
+      transform: scale(1.1);
+    }
+
+
+    #btn3{
+             border: 5px solid blueviolet;
+    padding: 6px 8px;
+    border-radius: 10px;
+    background-color: red;
+    color: aliceblue;
+    border:none;
+    margin-left: 37%;
+    }
+
+@media only screen and (max-width: 412px){
+    .whatsapp-btn{
+        margin-left: 80%;
+        margin-top: -7rem;
+    }
+    
+}
+
+
+#spic2{
+    height: 42vh;
+}
+
+
+@media only screen and (max-width: 1115px){
+    
+    
+    #spic2{
+        height: 36vh;
+    }
+
+}
+
+

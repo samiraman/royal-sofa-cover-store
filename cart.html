@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Cart - Royal Sofa Covers</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 750px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+    }
+    .item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      border-bottom: 1px solid #ddd;
+      padding: 15px 0;
+    }
+    .item img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .details { flex: 1; }
+    button {
+      padding: 8px 13px;
+      border: 0;
+      border-radius: 5px;
+      cursor: pointer;
+      background: #222;
+      color: white;
+      margin: 3px;
+    }
+    input {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 11px;
+      margin: 9px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    .total { font-size: 21px; font-weight: bold; }
+    .checkout { background: #087b35; }
+    .whatsapp { background: #128c45; }
+    @media(max-width: 500px) {
+      .item { align-items: flex-start; }
+      .item img { width: 75px; height: 75px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>My Shopping Cart</h1>
+    <div id="cartItems"></div>
+    <p class="total">Total: Rs. <span id="total">0</span></p>
+
+    <h2>Customer Details</h2>
+    <form id="checkoutForm">
+      <input id="customerName" placeholder="Your Name" required>
+      <input id="phone" placeholder="Phone Number" required>
+      <input id="city" placeholder="City" required>
+      <input id="address" placeholder="Complete Address" required>
+      <button class="checkout" type="submit">Checkout</button>
+    </form>
+
+    <button class="whatsapp" onclick="orderWhatsApp()">
+      Order on WhatsApp
+    </button>
+    <p id="message"></p>
+    <a href="/">Continue Shopping</a>
+  </div>
+
+<script>
+  let cart = JSON.parse(localStorage.getItem("bedsheetCart") || "[]");
+
+  function saveCart() {
+    localStorage.setItem("bedsheetCart", JSON.stringify(cart));
+  }
+
+  function showCart() {
+    const area = document.getElementById("cartItems");
+    area.innerHTML = "";
+    let total = 0;
+
+    if (cart.length === 0) {
+      area.innerHTML = "<p>Your cart is empty.</p>";
+    }
+
+    cart.forEach((item, index) => {
+      total += item.price * item.quantity;
+
+      const div = document.createElement("div");
+      div.className = "item";
+
+      const img = document.createElement("img");
+      img.src = item.image;
+      img.alt = item.name;
+
+      const details = document.createElement("div");
+      details.className = "details";
+
+      const name = document.createElement("strong");
+      name.textContent = item.name;
+
+      const price = document.createElement("p");
+      price.textContent = "Rs. " + item.price;
+
+      const quantity = document.createElement("p");
+      quantity.textContent = "Quantity: " + item.quantity;
+
+      const minus = document.createElement("button");
+      minus.textContent = "-";
+      minus.onclick = () => changeQuantity(index, -1);
+
+      const plus = document.createElement("button");
+      plus.textContent = "+";
+      plus.onclick = () => changeQuantity(index, 1);
+
+      const remove = document.createElement("button");
+      remove.textContent = "Remove";
+      remove.onclick = () => removeItem(index);
+
+      details.append(name, price, quantity, minus, plus, remove);
+      div.append(img, details);
+      area.appendChild(div);
+    });
+
+    document.getElementById("total").textContent = total;
+  }
+
+  function changeQuantity(index, amount) {
+    cart[index].quantity += amount;
+    if (cart[index].quantity <= 0) cart.splice(index, 1);
+    saveCart();
+    showCart();
+  }
+
+  function removeItem(index) {
+    cart.splice(index, 1);
+    saveCart();
+    showCart();
+  }
+
+  document.getElementById("checkoutForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    if (cart.length === 0) {
+      alert("Your cart is empty!");
+      return;
+    }
+
+    const order = {
+      customerName: document.getElementById("customerName").value,
+      phone: document.getElementById("phone").value,
+      city: document.getElementById("city").value,
+      address: document.getElementById("address").value,
+      items: cart,
+      total: cart.reduce((sum, item) => sum + item.price * item.quantity, 0)
+    };
+
+    try {
+      const response = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(order)
+      });
+
+      if (!response.ok) throw new Error("Order could not be saved");
+
+      document.getElementById("message").textContent =
+        "Order submitted successfully!";
+      cart = [];
+      saveCart();
+      showCart();
+      this.reset();
+    } catch (error) {
+      alert("Order submit nahi hua. Server code check karein.");
+    }
+  });
+
+  function orderWhatsApp() {
+    if (cart.length === 0) {
+      alert("Your cart is empty!");
+      return;
+    }
+
+    let text = "Assalam-o-Alaikum! I want to order:\n";
+    cart.forEach(item => {
+      text += "\n" + item.name +
+        " | Rs. " + item.price +
+        " | Quantity: " + item.quantity +
+        "\nImage: " + window.location.origin + item.image + "\n";
+    });
+
+    text += "\nTotal: Rs. " +
+      cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+    window.open(
+      "https://wa.me/923026352626?text=" + encodeURIComponent(text),
+      "_blank"
+    );
+  }
+
+  showCart();
+</script>
+</body>
+</html>

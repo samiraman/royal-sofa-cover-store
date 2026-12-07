@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Royal Bedsheet Admin Panel</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {background:#f4f4f8;font-family:Arial,sans-serif}
+.header {background:purple;color:white;padding:22px;text-align:center}
+.order-card {background:white;padding:20px;margin:20px 0;border-radius:12px;box-shadow:0 3px 12px #ddd}
+.product-img {width:110px;height:110px;object-fit:cover;border-radius:9px;margin:5px}
+.status {font-weight:bold}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<h2>Royal Bedsheet Admin Panel</h2>
+<p>Customer Orders Management</p>
+</div>
+
+<div class="container mt-4">
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+<h4>All Customer Orders</h4>
+<button class="btn btn-primary" onclick="loadOrders()">Refresh Orders</button>
+</div>
+
+<h5 id="totalOrders" class="mt-3">Total Orders: 0</h5>
+<h5 id="totalSales">Total Sales: Rs 0</h5>
+
+<div id="orders">Loading orders...</div>
+
+</div>
+
+<script>
+async function loadOrders() {
+    const box = document.getElementById("orders");
+    box.textContent = "Loading orders...";
+
+    try {
+        const response = await fetch("/api/orders");
+
+        if (!response.ok) throw new Error("Server error");
+
+        const orders = await response.json();
+
+        document.getElementById("totalOrders").textContent =
+            "Total Orders: " + orders.length;
+
+        document.getElementById("totalSales").textContent =
+            "Total Sales: Rs " +
+            orders.reduce((sum, order) => sum + Number(order.total || order.price || 0), 0);
+
+        box.innerHTML = "";
+
+        if (!orders.length) {
+            box.textContent = "No orders received yet.";
+            return;
+        }
+
+        orders.slice().reverse().forEach(order => {
+            const card = document.createElement("div");
+            card.className = "order-card";
+
+            const heading = document.createElement("h5");
+            heading.textContent = "Order #" + order.id;
+            card.appendChild(heading);
+
+            const date = document.createElement("p");
+            date.textContent = "Date: " + (order.orderDate || "-");
+            card.appendChild(date);
+
+            const items = order.items || [{
+                product: order.product,
+                image: order.image,
+                price: order.price,
+                quantity: order.quantity,
+                subtotal: Number(order.price || 0) * Number(order.quantity || 1)
+            }];
+
+            items.forEach(item => {
+                const productBox = document.createElement("div");
+                productBox.className = "d-flex align-items-center flex-wrap gap-3 border-bottom py-3";
+
+                const img = document.createElement("img");
+                img.className = "product-img";
+                img.src = item.image || "";
+                img.alt = item.product || "Bedsheet";
+                img.onerror = () => img.style.display = "none";
+
+                const info = document.createElement("div");
+
+                const name = document.createElement("h6");
+                name.textContent = item.product || "-";
+
+                const price = document.createElement("p");
+                price.textContent = "Price: Rs " + (item.price || 0);
+
+                const qty = document.createElement("p");
+                qty.textContent = "Quantity: " + (item.quantity || 1);
+
+                const subtotal = document.createElement("p");
+                subtotal.textContent = "Subtotal: Rs " +
+                    (item.subtotal || Number(item.price || 0) * Number(item.quantity || 1));
+
+                info.append(name, price, qty, subtotal);
+                productBox.append(img, info);
+                card.appendChild(productBox);
+            });
+
+            const fields = [
+                ["Customer", order.name],
+                ["Phone", order.phone],
+                ["City", order.city],
+                ["Address", order.address],
+                ["Total", "Rs " + (order.total || order.price || 0)]
+            ];
+
+            fields.forEach(([label, value]) => {
+                const p = document.createElement("p");
+                p.textContent = label + ": " + (value || "-");
+                card.appendChild(p);
+            });
+
+            const statusLabel = document.createElement("label");
+            statusLabel.textContent = "Order Status: ";
+
+            const status = document.createElement("select");
+            status.className = "form-select mb-2";
+            status.style.maxWidth = "250px";
+
+            ["Pending", "Confirmed", "Dispatched", "Delivered", "Cancelled"]
+                .forEach(value => {
+                    const option = document.createElement("option");
+                    option.value = value;
+                    option.textContent = value;
+                    if ((order.status || "Pending") === value) {
+                        option.selected = true;
+                    }
+                    status.appendChild(option);
+                });
+
+            const save = document.createElement("button");
+            save.className = "btn btn-success btn-sm";
+            save.textContent = "Update Status";
+
+            save.onclick = async () => {
+                try {
+                    const result = await fetch("/api/orders/" + encodeURIComponent(order.id), {
+                        method: "PATCH",
+                        headers: {"Content-Type": "application/json"},
+                        body: JSON.stringify({status: status.value})
+                    });
+
+                    if (!result.ok) throw new Error();
+
+                    alert("Order status updated!");
+                } catch {
+                    alert("Could not update status.");
+                }
+            };
+
+            card.append(statusLabel, status, save);
+            box.appendChild(card);
+        });
+
+    } catch (error) {
+        box.textContent = "Orders could not load. Please check your server.";
+    }
+}
+
+loadOrders();
+</script>
+
+</body>
+</html>
