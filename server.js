@@ -6,11 +6,9 @@ const fs = require("fs");
 const app = express();
 
 // Automatic port system
-const START_PORT = Number(process.env.PORT) || 3005;
-
-const publicFolder = path.join(__dirname, "public");
+const START_PORT = Number(process.env.PORT) || 3005
 const ordersFile = path.join(__dirname, "orders.json");
-
+const publicFolder = __dirname;
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true }));
 
